@@ -16,8 +16,5 @@ venv/
 # Logs
 logs/
 
-# Generated output
-output/
-
 # Environment variables
 .env

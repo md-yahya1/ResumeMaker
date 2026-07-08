@@ -1,10 +1,7 @@
 from pathlib import Path
 
-from docx import Document
-from docx.shared import Pt, RGBColor, Inches
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-
 from models.resume import Resume
+from utils.docx_import import load_docx_export_modules
 
 
 def export_resume_docx(resume: Resume, output_path: str | Path) -> Path:
@@ -18,6 +15,8 @@ def export_resume_docx(resume: Resume, output_path: str | Path) -> Path:
     Returns:
         Path to the generated DOCX file
     """
+    Document, Pt, Inches, WD_ALIGN_PARAGRAPH = load_docx_export_modules()
+
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     
