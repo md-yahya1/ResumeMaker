@@ -1,0 +1,108 @@
+{
+  "full_name": "Sarah Johnson",
+  "email": "sarah.johnson@gmail.com",
+  "phone": "+1 555-123-4567",
+  "location": "Austin, Texas",
+  "linkedin": null,
+  "github": null,
+  "portfolio": null,
+  "professional_summary": "Experienced Machine Learning Engineer with 4+ years of hands-on experience in building and deploying predictive models, automating ETL pipelines, and collaborating with cross-functional teams. Proficient in Python, Scikit-learn, Pandas, SQL, FastAPI, and Docker. Demonstrated success in feature engineering, data preprocessing, and REST API development. Adept at cloud deployment and model optimization. Seeking to leverage these skills in a Machine Learning Engineer role to drive innovation and business growth.",
+  "technical_skills": [
+    "Python",
+    "Scikit-learn",
+    "Pandas",
+    "SQL",
+    "FastAPI",
+    "Docker",
+    "cloud deployment"
+  ],
+  "professional_experience": [
+    {
+      "company": "TechCorp Analytics",
+      "role": "Data Analyst",
+      "duration": "2021 - Present",
+      "description": [
+        "Built and deployed predictive models and dashboards for business stakeholders, achieving 91% accuracy in customer churn prediction.",
+        "Automated ETL pipelines with Python and SQL, reducing manual work by 60%.",
+        "Collaborated with engineering to deploy ML prototypes via REST APIs using FastAPI and Docker, enhancing cloud deployment capabilities."
+      ]
+    },
+    {
+      "company": "Retail Insights Inc.",
+      "role": "Junior Data Analyst",
+      "duration": "2020 - 2021",
+      "description": [
+        "Cleaned and analyzed sales data for weekly executive reports, reducing reporting time by 70% through automation.",
+        "Created interactive Power BI dashboards used by 20+ team members, enhancing data visualization and communication."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Customer Churn Prediction",
+      "technologies": [
+        "Python",
+        "Scikit-learn",
+        "Pandas",
+        "XGBoost"
+      ],
+      "description": [
+        "Developed a high-accuracy (91%) machine learning model to predict customer churn, which is critical for retaining valuable customers.",
+        "Performed extensive feature engineering and hyperparameter tuning to optimize model performance.",
+        "Deployed the model as a REST API using FastAPI, enabling real-time predictions and enhancing decision-making processes.",
+        "Reduced manual work in churn prediction by automating the process, leading to significant time savings."
+      ],
+      "github_url": "https://github.com/example/churn-prediction",
+      "live_url": null
+    },
+    {
+      "title": "Sales Analytics Dashboard",
+      "technologies": [
+        "Power BI",
+        "SQL",
+        "Python"
+      ],
+      "description": [
+        "Designed and implemented an interactive sales analytics dashboard that provides real-time insights to executive stakeholders.",
+        "Automated the data extraction and transformation process, reducing reporting time by 70%.",
+        "Enhanced data visualization and reporting capabilities, leading to more informed decision-making.",
+        "Collaborated with cross-functional teams to ensure the dashboard met business needs and provided actionable insights."
+      ],
+      "github_url": "https://github.com/example/sales-dashboard",
+      "live_url": null
+    },
+    {
+      "title": "Recommendation System",
+      "technologies": [
+        "Python",
+        "Collaborative Filtering",
+        "FastAPI"
+      ],
+      "description": [
+        "Developed a recommendation engine for e-commerce products, which significantly improved click-through rates by 18%.",
+        "Implemented collaborative filtering algorithms to generate personalized recommendations for users.",
+        "Deployed the recommendation system as a REST API using FastAPI, allowing for seamless integration with the e-commerce platform.",
+        "Collaborated with engineering teams to ensure the system was scalable and efficient."
+      ],
+      "github_url": "https://github.com/example/recommendation-system",
+      "live_url": null
+    }
+  ],
+  "certifications": [
+    {
+      "name": "IBM Data Science Professional Certificate",
+      "issuer": "IBM",
+      "year": 2023
+    },
+    {
+      "name": "Machine Learning Specialization",
+      "issuer": "Stanford Online",
+      "year": 2024
+    },
+    {
+      "name": "Microsoft Azure AI Fundamentals",
+      "issuer": "Microsoft",
+      "year": 2024
+    }
+  ]
+}

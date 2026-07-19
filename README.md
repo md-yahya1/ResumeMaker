@@ -1,6 +1,14 @@
 # Resume Maker
 
-AI-powered pipeline that tailors a resume to a target job description. Edit your candidate profile and JD in `main.py`, run the workflow, and collect the generated files from the `output/` folder.
+AI-powered resume tailoring tool. Upload or manually enter your profile, paste a job description, and get a tailored resume exported as JSON, DOCX, and PDF.
+
+## Features
+
+- **Streamlit UI** — step-by-step wizard: upload/manual entry → profile review → job description → results
+- **AI Tailoring** — LangChain pipeline powered by a Hugging Face LLM rewrites and optimises each resume section for the target role
+- **Fallback Mode** — if the LLM is unavailable (network/quota issue), the resume is assembled directly from your profile data so you always get output
+- **Multi-format export** — JSON, DOCX (python-docx), and PDF (ReportLab)
+- **Job Description Upload** — paste text or upload PDF/DOCX/TXT
 
 ## Workflow
 
@@ -29,7 +37,7 @@ projects_generation        → most relevant projects selected and rewritten
 certifications_organization → certifications ranked by relevance
        │
        ▼
-final_assembly             → assembles the final resume
+final_assembly             → assembles the final resume  [fallback: direct assembly]
        │
        ▼
 export (JSON, DOCX, PDF)   → saved to output/
@@ -62,7 +70,7 @@ export (JSON, DOCX, PDF)   → saved to output/
    Create a `.env` file in the project root:
    ```env
    HUGGINGFACEHUB_API_TOKEN=your_hf_token_here
-   MODEL_ID=meta-llama/Llama-3.1-8B-Instruct
+   MODEL_ID=Qwen/Qwen2.5-7B-Instruct
    ```
 
    Optional:
@@ -73,40 +81,47 @@ export (JSON, DOCX, PDF)   → saved to output/
    CHROMA_DB_PATH=./data/chroma_db
    ```
 
-5. **Edit your input in `main.py`**
+5. **Run the Streamlit app**
+   ```bash
+   streamlit run streamlit_app.py
+   ```
 
-   Update `build_candidate()` with your profile and `build_job_description()` with the target role. Set `FILENAME_PREFIX` for the exported file names.
-
-6. **Run the pipeline**
+   Or run the pipeline directly via Python:
    ```bash
    python main.py
    ```
 
-7. **Check the output**
+6. **Check the output**
 
    Generated files are written to:
    - `output/json/`
    - `output/docx/`
    - `output/pdf/`
 
-## Sample Output
+## Sanity Check
 
-<!-- Add screenshots or sample exports here -->
-
-| JSON | PDF |
-|------|-----|
-| ![JSON Output](docs/resume_json_output.png) | ![PDF Output](docs/resume_pdf_output.png) |
+Run this to verify all dependencies and the pipeline (without a live LLM call):
+```bash
+python scripts/sanity_check.py
+```
 
 ## Tech Stack
 
 | Layer | Tools |
 |-------|-------|
-| Orchestration | LangChain, LangGraph-style sequential workflow |
+| UI | Streamlit |
+| Orchestration | LangChain sequential workflow |
 | LLM | Hugging Face Inference API (`langchain-huggingface`) |
 | Data validation | Pydantic |
-| Embeddings / RAG | Sentence Transformers, ChromaDB |
 | Export | JSON, python-docx, ReportLab (PDF) |
 | Config | python-dotenv |
+
+## Recent Changes
+
+- Added **Streamlit wizard UI** with upload, manual entry, profile review, job description, and results steps
+- Fixed **session state loss** on the job description step — errors now show inline instead of silently redirecting to an empty form
+- Added **fallback resume assembly** (`nodes/fallback_assembly.py`) — produces output even when the LLM is unreachable
+- Job description text now persists across Streamlit reruns (e.g. after file upload)
 
 ---
 
